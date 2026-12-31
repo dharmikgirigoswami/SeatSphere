@@ -37,3 +37,7 @@ dist-ssr
 # Dependencies and build files
 node_modules/
 dist/
+
+# All environment files
+.env
+.env.*
