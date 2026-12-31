@@ -41,3 +41,10 @@ dist/
 # All environment files
 .env
 .env.*
+
+# Local development and AI workflow files
+GSD-STYLE.md
+PRODUCT.md
+PROJECT_RULES.md
+VERSION
+model_capabilities.yaml
