@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-optical-sizing: auto;
+  }
+
+  body {
+    background-color: #0a0a0b;
+    color: #f4f4f5;
+    margin: 0;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  html.light body {
+    background-color: #f5f5f7;
+    color: #18181b;
+  }
+}
+
+/* Light mode surface & text mappings */
+html.light .bg-\[\#0a0a0b\],
+html.light .bg-\[\#0a0a0b\]\/90,
+html.light .bg-\[\#0a0a0b\]\/95 {
+  background-color: #f5f5f7 !important;
+}
+
+html.light .bg-\[\#101012\] {
+  background-color: #ededf0 !important;
+}
+
+html.light .bg-\[\#141416\],
+html.light .bg-\[\#141416\]\/80,
+html.light .bg-\[\#141416\]\/85 {
+  background-color: #ffffff !important;
+}
+
+html.light .bg-\[\#18181b\],
+html.light .bg-\[\#1c1c1f\],
+html.light .bg-\[\#262629\] {
+  background-color: #e4e4e7 !important;
+}
+
+html.light .text-white {
+  color: #18181b !important;
+}
+
+html.light .text-zinc-100,
+html.light .text-zinc-200,
+html.light .text-zinc-300 {
+  color: #27272a !important;
+}
+
+html.light .text-zinc-400,
+html.light .text-zinc-500 {
+  color: #52525b !important;
+}
+
+html.light .border-white\/10,
+html.light .border-white\/15,
+html.light .border-white\/20,
+html.light .border-white\/\[0\.08\],
+html.light .border-white\/\[0\.06\],
+html.light .border-white\/\[0\.04\] {
+  border-color: rgba(24, 24, 27, 0.12) !important;
+}
+
+html.light .divide-white\/10 > :not(:last-child),
+html.light .divide-white\/\[0\.05\] > :not(:last-child) {
+  border-color: rgba(24, 24, 27, 0.1) !important;
+}
+
+html.light .bg-white\/5,
+html.light .bg-white\/10 {
+  background-color: rgba(24, 24, 27, 0.06) !important;
+}
+
+/* Keep primary red buttons and active dark pills legible in light mode */
+html.light .bg-\[\#ef4444\],
+html.light .bg-\[\#ef4444\] .text-white,
+html.light button.bg-\[\#ef4444\],
+html.light a.bg-\[\#ef4444\] {
+  color: #ffffff !important;
+}
+
+html.light .bg-white.text-black {
+  background-color: #18181b !important;
+  color: #ffffff !important;
+}
+
+/* Hide scrollbars for horizontal pill rows while keeping scrollability */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(161, 161, 170, 0.22);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(239, 68, 68, 0.55);
+}
+
+/* Subtle entrance & micro-interaction animations */
+@keyframes fadeUpIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUpIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up {
+    animation: none;
+  }
+}

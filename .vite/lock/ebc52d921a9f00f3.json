@@ -1,0 +1,14 @@
+{
+  "command": "dev",
+  "root": "C:/Users/theba/OneDrive/Desktop/Online Movie Ticket Booking Website",
+  "configFile": null,
+  "mode": "development",
+  "pid": 11364,
+  "startTime": "win32:639343084009108611",
+  "urls": {
+    "local": [
+      "http://localhost:5173/"
+    ],
+    "network": []
+  }
+}
