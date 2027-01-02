@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Clock, ArrowRight, Star, Ticket } from 'lucide-react';
+import { Clock, ArrowRight, Star, QrCode } from 'iconoir-react';
 import FlipCard from './FlipCard';
 
 export default function MovieCard({ movie, showDetailsButton = false }) {
@@ -146,7 +146,7 @@ export default function MovieCard({ movie, showDetailsButton = false }) {
             onClick={handleBookTickets}
             className="flex w-full items-center justify-center gap-1.5 rounded-full bg-[#ef4444] py-2 text-[11.5px] font-semibold text-white shadow-md shadow-[#ef4444]/20 transition-colors hover:bg-[#dc2626] cursor-pointer"
           >
-            <Ticket className="h-3.5 w-3.5" />
+            <QrCode className="h-3.5 w-3.5" />
             Book Tickets
           </button>
         )}

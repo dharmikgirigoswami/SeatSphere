@@ -1,4 +1,5 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { IconoirProvider } from 'iconoir-react';
 import { AuthProvider } from './context/AuthContext';
 import { AppDataProvider } from './context/AppDataContext';
 import { ThemeProvider, useTheme } from './context/ThemeContext';
@@ -15,18 +16,21 @@ import SignupPage from './pages/SignupPage';
 import ForgotPasswordPage from './pages/ForgotPasswordPage';
 import ProfilePage from './pages/ProfilePage';
 import AdminDashboardPage from './pages/AdminDashboardPage';
+import NotFoundPage from './pages/NotFoundPage';
 
 export default function App() {
   return (
-    <BrowserRouter>
-      <ThemeProvider>
-        <AuthProvider>
-          <AppDataProvider>
-            <AppRoutesWithSpark />
-          </AppDataProvider>
-        </AuthProvider>
-      </ThemeProvider>
-    </BrowserRouter>
+    <IconoirProvider iconProps={{ strokeWidth: 1.75 }}>
+      <BrowserRouter>
+        <ThemeProvider>
+          <AuthProvider>
+            <AppDataProvider>
+              <AppRoutesWithSpark />
+            </AppDataProvider>
+          </AuthProvider>
+        </ThemeProvider>
+      </BrowserRouter>
+    </IconoirProvider>
   );
 }
 
@@ -50,14 +54,13 @@ function AppRoutesWithSpark() {
           <Route path="/seats/:showId" element={<SeatSelectionPage />} />
           <Route path="/checkout" element={<CheckoutPage />} />
           <Route path="/profile" element={<ProfilePage />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Route>
 
         <Route path="/login" element={<LoginPage />} />
         <Route path="/signup" element={<SignupPage />} />
         <Route path="/forgot-password" element={<ForgotPasswordPage />} />
         <Route path="/admin" element={<AdminDashboardPage />} />
-
-        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </ClickSpark>
   );

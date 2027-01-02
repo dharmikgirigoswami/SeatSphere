@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { AlertCircle, ArrowLeft, Info, Loader2 } from 'lucide-react';
+import { WarningCircle, ArrowLeft, InfoCircle, Refresh } from 'iconoir-react';
 import SeatSphereLogo from '../components/SeatSphereLogo';
 import { useAuth } from '../context/AuthContext';
 
@@ -52,14 +52,14 @@ export default function ForgotPasswordPage() {
 
           {error && (
             <div className="mt-5 flex items-start gap-2 rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-xs font-medium text-rose-300">
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+              <WarningCircle className="mt-0.5 h-4 w-4 shrink-0" />
               <span>{error}</span>
             </div>
           )}
 
           {statusMessage && (
             <div className="mt-5 flex items-start gap-2 rounded-xl border border-sky-500/30 bg-sky-500/10 px-3.5 py-3 text-xs font-medium text-sky-200">
-              <Info className="mt-0.5 h-4 w-4 shrink-0 text-sky-400" />
+              <InfoCircle className="mt-0.5 h-4 w-4 shrink-0 text-sky-400" />
               <span>{statusMessage}</span>
             </div>
           )}
@@ -84,7 +84,7 @@ export default function ForgotPasswordPage() {
               disabled={loading}
               className="flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#ef4444] text-sm font-semibold text-white shadow-lg shadow-[#ef4444]/20 transition-all hover:bg-[#dc2626] disabled:opacity-50 cursor-pointer"
             >
-              {loading && <Loader2 className="h-4 w-4 animate-spin" />}
+              {loading && <Refresh className="h-4 w-4 animate-spin" />}
               {loading ? 'Preparing...' : 'Send Reset Link'}
             </button>
           </form>

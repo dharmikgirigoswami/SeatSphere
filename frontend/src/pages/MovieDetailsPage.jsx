@@ -1,17 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
-import {
-  Clock,
-  Calendar,
-  Play,
-  Ticket,
-  ArrowLeft,
-  Film,
-  Users,
-  X,
-  Star,
-  AlertCircle,
-} from 'lucide-react';
+import { Clock, Calendar, Play, QrCode, ArrowLeft, Movie, Group, Xmark, Star, WarningCircle } from 'iconoir-react';
 import { movieApi } from '../services/movieApi';
 import MovieCard from '../components/MovieCard';
 import { MovieDetailsSkeleton } from '../components/MovieSkeleton';
@@ -68,7 +57,7 @@ export default function MovieDetailsPage() {
   if (error || !movie) {
     return (
       <main className="mx-auto max-w-[1320px] px-5 py-20 text-center sm:px-8">
-        <AlertCircle className="mx-auto h-10 w-10 text-[#ef4444]" />
+        <WarningCircle className="mx-auto h-10 w-10 text-[#ef4444]" />
         <h1 className="mt-3 text-2xl font-bold text-white">
           {error || 'Movie not found'}
         </h1>
@@ -183,7 +172,7 @@ export default function MovieDetailsPage() {
                   {movie.releaseDate}
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <Film className="h-4 w-4 text-[#ef4444]" />
+                  <Movie className="h-4 w-4 text-[#ef4444]" />
                   {(movie.genres || []).join(' · ')}
                 </span>
               </div>
@@ -207,7 +196,7 @@ export default function MovieDetailsPage() {
                     onClick={() => navigate(`/book/${movie.id}`)}
                     className="inline-flex items-center gap-2 rounded-full bg-[#ef4444] px-7 py-3 text-sm font-semibold text-white shadow-lg shadow-[#ef4444]/25 transition-all hover:bg-[#dc2626] cursor-pointer"
                   >
-                    <Ticket className="h-4 w-4" />
+                    <QrCode className="h-4 w-4" />
                     Book Tickets
                   </button>
                 ) : (
@@ -273,7 +262,7 @@ export default function MovieDetailsPage() {
           <aside className="space-y-6 rounded-2xl border border-white/[0.08] bg-[#141416] p-6 h-fit">
             <div>
               <h2 className="flex items-center gap-2 text-lg font-bold text-white">
-                <Users className="h-4 w-4 text-[#ef4444]" />
+                <Group className="h-4 w-4 text-[#ef4444]" />
                 Cast
               </h2>
               <div className="mt-4 space-y-3">
@@ -344,7 +333,7 @@ export default function MovieDetailsPage() {
                 onClick={() => setTrailerOpen(false)}
                 className="rounded-full p-1.5 text-zinc-400 hover:bg-white/10 hover:text-white cursor-pointer"
               >
-                <X className="h-4 w-4" />
+                <Xmark className="h-4 w-4" />
               </button>
             </div>
             {videosData.trailerKey ? (

@@ -1,4 +1,4 @@
-import { AlertTriangle, X } from 'lucide-react';
+import { WarningTriangle, Xmark } from 'iconoir-react';
 
 export function ConfirmDialog({
   open,
@@ -21,7 +21,7 @@ export function ConfirmDialog({
       >
         <div className="flex items-start gap-3">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-rose-500/15 text-rose-400">
-            <AlertTriangle className="h-5 w-5" />
+            <WarningTriangle className="h-5 w-5" />
           </div>
           <div>
             <h3 className="text-base font-bold text-white">{title}</h3>
@@ -68,7 +68,7 @@ export function ModalShell({ open, title, onClose, children }) {
             onClick={onClose}
             className="rounded-full p-1.5 text-zinc-400 hover:bg-white/10 hover:text-white cursor-pointer"
           >
-            <X className="h-4 w-4" />
+            <Xmark className="h-4 w-4" />
           </button>
         </div>
         <div className="mt-5">{children}</div>

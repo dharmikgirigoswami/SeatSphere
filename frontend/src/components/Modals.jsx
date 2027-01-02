@@ -1,4 +1,4 @@
-import { X, Clock, MapPin, Ticket } from 'lucide-react';
+import { Xmark, Clock, MapPin, QrCode } from 'iconoir-react';
 import { CINEMAS } from '../data/movies';
 
 const SAMPLE_SHOWTIMES = ['10:30 AM', '01:45 PM', '04:50 PM', '07:30 PM', '10:15 PM'];
@@ -21,7 +21,7 @@ export function SignInModal({ isOpen, onClose }) {
           className="absolute top-4 right-4 rounded-full p-2 text-zinc-400 transition-colors hover:bg-white/10 hover:text-white cursor-pointer"
           aria-label="Close modal"
         >
-          <X className="h-4 w-4" />
+          <Xmark className="h-4 w-4" />
         </button>
 
         <h2 className="text-xl font-bold text-white">Sign in to SeatSphere</h2>
@@ -77,7 +77,7 @@ export function MovieDetailModal({ movie, selectedCity, onClose }) {
           className="absolute top-4 right-4 rounded-full p-2 text-zinc-400 transition-colors hover:bg-white/10 hover:text-white cursor-pointer"
           aria-label="Close movie details"
         >
-          <X className="h-4 w-4" />
+          <Xmark className="h-4 w-4" />
         </button>
 
         <div className="flex flex-col gap-5 sm:flex-row">
@@ -113,7 +113,7 @@ export function MovieDetailModal({ movie, selectedCity, onClose }) {
 
         <div className="mt-6 border-t border-white/10 pt-5">
           <h3 className="flex items-center gap-2 text-sm font-semibold text-white">
-            <Ticket className="h-4 w-4 text-[#ef4444]" />
+            <QrCode className="h-4 w-4 text-[#ef4444]" />
             Showtimes in {selectedCity} today
           </h3>
 

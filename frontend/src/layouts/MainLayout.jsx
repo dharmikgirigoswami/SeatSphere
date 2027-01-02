@@ -2,6 +2,7 @@ import { Outlet } from 'react-router-dom';
 import { useTheme } from '@/context/ThemeContext';
 import Particles from '@/components/Particles';
 import Navbar from '@/components/Navbar';
+import AuthModal from '@/components/AuthModal';
 
 export default function MainLayout() {
   const { theme } = useTheme();
@@ -42,6 +43,7 @@ export default function MainLayout() {
         <Navbar />
         <Outlet />
       </div>
+      <AuthModal />
     </div>
   );
 }

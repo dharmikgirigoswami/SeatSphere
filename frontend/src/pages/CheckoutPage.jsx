@@ -1,13 +1,6 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import {
-  ArrowLeft,
-  CheckCircle2,
-  CreditCard,
-  ShieldCheck,
-  Ticket,
-  AlertCircle,
-} from 'lucide-react';
+import { ArrowLeft, CheckCircle, CreditCard, ShieldCheck, QrCode, WarningCircle } from 'iconoir-react';
 import { useAppData } from '../context/AppDataContext';
 import { useAuth } from '../context/AuthContext';
 
@@ -47,7 +40,7 @@ export default function CheckoutPage() {
       <main className="mx-auto max-w-2xl px-5 py-14 sm:px-8">
         <div className="rounded-3xl border border-emerald-500/30 bg-[#141416] p-8 text-center shadow-2xl">
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-400">
-            <CheckCircle2 className="h-8 w-8" />
+            <CheckCircle className="h-8 w-8" />
           </div>
           <p className="mt-4 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-400">
             Booking Confirmed
@@ -106,7 +99,7 @@ export default function CheckoutPage() {
   if (!show || !movie || !theatre || selectedSeats.length === 0) {
     return (
       <main className="mx-auto max-w-[1320px] px-5 py-20 text-center sm:px-8">
-        <Ticket className="mx-auto h-10 w-10 text-zinc-600" />
+        <QrCode className="mx-auto h-10 w-10 text-zinc-600" />
         <h1 className="mt-3 text-2xl font-bold text-white">No seats selected</h1>
         <p className="mt-2 text-sm text-zinc-400">
           Select a movie, showtime, and at least one seat to proceed to checkout.
@@ -219,7 +212,7 @@ export default function CheckoutPage() {
 
           {error && (
             <div className="flex items-center gap-2 rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-xs font-medium text-rose-300">
-              <AlertCircle className="h-4 w-4 shrink-0" />
+              <WarningCircle className="h-4 w-4 shrink-0" />
               <span>{error}</span>
             </div>
           )}

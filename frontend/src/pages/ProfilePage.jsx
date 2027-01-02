@@ -1,17 +1,6 @@
 import { useState } from 'react';
 import { Navigate, useNavigate, Link } from 'react-router-dom';
-import {
-  User,
-  Ticket,
-  Lock,
-  Settings,
-  LogOut,
-  CheckCircle2,
-  AlertCircle,
-  ShieldCheck,
-  Sun,
-  Moon,
-} from 'lucide-react';
+import { User, QrCode, Lock, Settings, LogOut, CheckCircle, WarningCircle, ShieldCheck, SunLight, HalfMoon } from 'iconoir-react';
 import { useAuth } from '../context/AuthContext';
 import { useAppData } from '../context/AppDataContext';
 import { useTheme } from '../context/ThemeContext';
@@ -117,7 +106,7 @@ export default function ProfilePage() {
           <nav className="rounded-3xl border border-white/[0.08] bg-[#141416] p-2 space-y-1">
             {[
               { id: 'profile', label: 'Profile Details', icon: User },
-              { id: 'bookings', label: `My Bookings (${myBookings.length})`, icon: Ticket },
+              { id: 'bookings', label: `My Bookings (${myBookings.length})`, icon: QrCode },
               { id: 'password', label: 'Change Password', icon: Lock },
               { id: 'settings', label: 'Account Settings', icon: Settings },
             ].map((item) => {
@@ -171,7 +160,7 @@ export default function ProfilePage() {
 
               {profileMsg && (
                 <div className="mt-4 flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-2.5 text-xs text-emerald-300">
-                  <CheckCircle2 className="h-4 w-4" />
+                  <CheckCircle className="h-4 w-4" />
                   <span>{profileMsg}</span>
                 </div>
               )}
@@ -286,9 +275,9 @@ export default function ProfilePage() {
                   }`}
                 >
                   {pwdFeedback.type === 'error' ? (
-                    <AlertCircle className="h-4 w-4" />
+                    <WarningCircle className="h-4 w-4" />
                   ) : (
-                    <CheckCircle2 className="h-4 w-4" />
+                    <CheckCircle className="h-4 w-4" />
                   )}
                   <span>{pwdFeedback.text}</span>
                 </div>
@@ -358,7 +347,7 @@ export default function ProfilePage() {
                           : 'border-white/10 bg-[#0a0a0b] text-zinc-400 hover:border-white/25'
                       }`}
                     >
-                      <Moon className="h-4 w-4 text-[#ef4444]" />
+                      <HalfMoon className="h-4 w-4 text-[#ef4444]" />
                       <span>Dark Mode</span>
                     </button>
 
@@ -371,7 +360,7 @@ export default function ProfilePage() {
                           : 'border-white/10 bg-[#0a0a0b] text-zinc-400 hover:border-white/25'
                       }`}
                     >
-                      <Sun className="h-4 w-4 text-amber-400" />
+                      <SunLight className="h-4 w-4 text-amber-400" />
                       <span>Light Mode</span>
                     </button>
                   </div>

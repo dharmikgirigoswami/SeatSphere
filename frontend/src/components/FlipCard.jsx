@@ -284,7 +284,7 @@ export default function FlipCard({
         <div
           className="flip-card__face flip-card__face--front"
           aria-hidden={shown}
-          inert={shown ? '' : undefined}
+          inert={Boolean(shown)}
         >
           {front}
           {glare ? <span className="flip-card__glare" aria-hidden="true" /> : null}
@@ -292,7 +292,7 @@ export default function FlipCard({
         <div
           className="flip-card__face flip-card__face--back"
           aria-hidden={!shown}
-          inert={!shown ? '' : undefined}
+          inert={!shown}
         >
           {back}
           {glare ? <span className="flip-card__glare" aria-hidden="true" /> : null}

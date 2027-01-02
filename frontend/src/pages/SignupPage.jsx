@@ -1,12 +1,12 @@
 import { useState, useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Eye, EyeOff, AlertCircle, ArrowLeft, CheckCircle2, Loader2 } from 'lucide-react';
+import { Eye, EyeClosed, WarningCircle, ArrowLeft, CheckCircle, Refresh } from 'iconoir-react';
 import SeatSphereLogo from '../components/SeatSphereLogo';
 import { useAuth } from '../context/AuthContext';
 
 export default function SignupPage() {
   const navigate = useNavigate();
-  const { signup } = useAuth();
+  const { signup, verifyOtp } = useAuth();
 
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
@@ -16,6 +16,8 @@ export default function SignupPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
   const [acceptedTerms, setAcceptedTerms] = useState(false);
+  const [otpStep, setOtpStep] = useState(false);
+  const [otp, setOtp] = useState('');
   const [error, setError] = useState('');
   const [success, setSuccess] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -61,11 +63,28 @@ export default function SignupPage() {
     }
 
     setLoading(true);
-    const res = await signup({ fullName, email, mobile, password });
+    if (otpStep) {
+      const otpRes = await verifyOtp({ email, otp: otp.trim() });
+      setLoading(false);
+      if (!otpRes.ok) {
+        setError(otpRes.error);
+        return;
+      }
+      setSuccess(true);
+      setTimeout(() => navigate('/', { replace: true }), 800);
+      return;
+    }
+
+    const res = await signup({ fullName, email, mobile, password, confirmPassword });
     setLoading(false);
 
     if (!res.ok) {
       setError(res.error);
+      return;
+    }
+
+    if (res.requiresOtp) {
+      setOtpStep(true);
       return;
     }
 
@@ -94,19 +113,45 @@ export default function SignupPage() {
 
           {error && (
             <div className="mt-5 flex items-start gap-2 rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-xs font-medium text-rose-300">
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+              <WarningCircle className="mt-0.5 h-4 w-4 shrink-0" />
               <span>{error}</span>
             </div>
           )}
 
           {success && (
             <div className="mt-5 flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2.5 text-xs font-medium text-emerald-300">
-              <CheckCircle2 className="h-4 w-4 shrink-0" />
+              <CheckCircle className="h-4 w-4 shrink-0" />
               <span>Account created! Redirecting to SeatSphere...</span>
             </div>
           )}
 
           <form onSubmit={handleSubmit} className="mt-6 space-y-4" noValidate>
+            {otpStep ? (
+              <div>
+                <label htmlFor="signup-otp" className="block text-xs font-medium text-zinc-400">
+                  6-Digit Email OTP (sent to {email})
+                </label>
+                <input
+                  id="signup-otp"
+                  type="text"
+                  inputMode="numeric"
+                  maxLength={6}
+                  value={otp}
+                  onChange={(e) => setOtp(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                  placeholder="000000"
+                  className="mt-1.5 h-11 w-full rounded-xl border border-white/10 bg-[#0a0a0b] px-4 text-center font-mono text-lg font-bold tracking-[0.35em] text-white focus:border-[#ef4444] focus:outline-none"
+                />
+                <button
+                  type="submit"
+                  disabled={loading || success}
+                  className="mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#ef4444] text-sm font-semibold text-white shadow-lg shadow-[#ef4444]/20 transition-all hover:bg-[#dc2626] disabled:opacity-50 cursor-pointer"
+                >
+                  {loading && <Refresh className="h-4 w-4 animate-spin" />}
+                  {loading ? 'Verifying...' : 'Verify OTP & Activate Account'}
+                </button>
+              </div>
+            ) : (
+              <>
             <div>
               <label htmlFor="signup-name" className="block text-xs font-medium text-zinc-400">
                 Full Name
@@ -171,7 +216,7 @@ export default function SignupPage() {
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
                   className="absolute top-1/2 right-3 -translate-y-1/2 rounded-lg p-1 text-zinc-400 hover:text-white cursor-pointer"
                 >
-                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                  {showPassword ? <EyeClosed className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
               </div>
               {password && (
@@ -214,7 +259,7 @@ export default function SignupPage() {
                   aria-label={showConfirm ? 'Hide confirm password' : 'Show confirm password'}
                   className="absolute top-1/2 right-3 -translate-y-1/2 rounded-lg p-1 text-zinc-400 hover:text-white cursor-pointer"
                 >
-                  {showConfirm ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                  {showConfirm ? <EyeClosed className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
               </div>
             </div>
@@ -238,9 +283,11 @@ export default function SignupPage() {
               disabled={loading || success}
               className="flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#ef4444] text-sm font-semibold text-white shadow-lg shadow-[#ef4444]/20 transition-all hover:bg-[#dc2626] disabled:opacity-50 cursor-pointer"
             >
-              {loading && <Loader2 className="h-4 w-4 animate-spin" />}
-              {loading ? 'Creating Account...' : 'Create Account'}
+              {loading && <Refresh className="h-4 w-4 animate-spin" />}
+              {loading ? 'Sending OTP...' : 'Create Account'}
             </button>
+              </>
+            )}
           </form>
 
           <div className="my-5 flex items-center gap-3">

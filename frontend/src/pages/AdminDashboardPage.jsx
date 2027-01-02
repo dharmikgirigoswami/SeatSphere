@@ -1,21 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import {
-  LayoutDashboard,
-  Film,
-  Building2,
-  Grid3X3,
-  Clock,
-  Ticket,
-  Users,
-  Plus,
-  Search,
-  Pencil,
-  Trash2,
-  ShieldAlert,
-  TrendingUp,
-  ArrowLeft,
-} from 'lucide-react';
+import { Dashboard, Movie, Building, DotsGrid3x3, Clock, QrCode, Group, Plus, Search, EditPencil, Trash, ShieldAlert, GraphUp, ArrowLeft } from 'iconoir-react';
 import SeatSphereLogo from '../components/SeatSphereLogo';
 import { ConfirmDialog, ModalShell } from '../components/AdminCrudModal';
 import { useAuth } from '../context/AuthContext';
@@ -23,13 +8,13 @@ import { useAppData } from '../context/AppDataContext';
 import { LANGUAGES, GENRES } from '../data/movies';
 
 const SIDEBAR_ITEMS = [
-  { id: 'overview', label: 'Overview', icon: LayoutDashboard },
-  { id: 'movies', label: 'Manage Movies', icon: Film },
-  { id: 'theatres', label: 'Manage Theatres', icon: Building2 },
-  { id: 'layouts', label: 'Screens & Layouts', icon: Grid3X3 },
+  { id: 'overview', label: 'Overview', icon: Dashboard },
+  { id: 'movies', label: 'Manage Movies', icon: Movie },
+  { id: 'theatres', label: 'Manage Theatres', icon: Building },
+  { id: 'layouts', label: 'Screens & Layouts', icon: DotsGrid3x3 },
   { id: 'shows', label: 'Manage Shows', icon: Clock },
-  { id: 'bookings', label: 'Manage Bookings', icon: Ticket },
-  { id: 'users', label: 'Manage Users', icon: Users },
+  { id: 'bookings', label: 'Manage Bookings', icon: QrCode },
+  { id: 'users', label: 'Manage Users', icon: Group },
 ];
 
 export default function AdminDashboardPage() {
@@ -422,14 +407,14 @@ export default function AdminDashboardPage() {
               {/* Stat Cards */}
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
                 {[
-                  { label: 'Total Users', value: users.length, icon: Users },
-                  { label: 'Total Movies', value: movies.length, icon: Film },
-                  { label: 'Total Theatres', value: theatres.length, icon: Building2 },
-                  { label: 'Total Bookings', value: bookings.length, icon: Ticket },
+                  { label: 'Total Users', value: users.length, icon: Group },
+                  { label: 'Total Movies', value: movies.length, icon: Movie },
+                  { label: 'Total Theatres', value: theatres.length, icon: Building },
+                  { label: 'Total Bookings', value: bookings.length, icon: QrCode },
                   {
                     label: 'Confirmed Revenue',
                     value: `₹${totalRevenue.toFixed(0)}`,
-                    icon: TrendingUp,
+                    icon: GraphUp,
                     accent: true,
                   },
                 ].map((stat) => {
@@ -565,7 +550,7 @@ export default function AdminDashboardPage() {
                                 onClick={() => openMovieModal(m)}
                                 className="rounded-lg border border-white/10 p-1.5 text-zinc-300 hover:bg-white/10 cursor-pointer"
                               >
-                                <Pencil className="h-3.5 w-3.5" />
+                                <EditPencil className="h-3.5 w-3.5" />
                               </button>
                               <button
                                 type="button"
@@ -582,7 +567,7 @@ export default function AdminDashboardPage() {
                                 }
                                 className="rounded-lg border border-rose-500/30 p-1.5 text-rose-400 hover:bg-rose-500/10 cursor-pointer"
                               >
-                                <Trash2 className="h-3.5 w-3.5" />
+                                <Trash className="h-3.5 w-3.5" />
                               </button>
                             </div>
                           </td>
@@ -793,7 +778,7 @@ export default function AdminDashboardPage() {
                                   onClick={() => openShowModal(s)}
                                   className="rounded-lg border border-white/10 p-1.5 text-zinc-300 hover:bg-white/10 cursor-pointer"
                                 >
-                                  <Pencil className="h-3.5 w-3.5" />
+                                  <EditPencil className="h-3.5 w-3.5" />
                                 </button>
                                 <button
                                   type="button"
@@ -810,7 +795,7 @@ export default function AdminDashboardPage() {
                                   }
                                   className="rounded-lg border border-rose-500/30 p-1.5 text-rose-400 hover:bg-rose-500/10 cursor-pointer"
                                 >
-                                  <Trash2 className="h-3.5 w-3.5" />
+                                  <Trash className="h-3.5 w-3.5" />
                                 </button>
                               </div>
                             </td>
@@ -985,7 +970,7 @@ export default function AdminDashboardPage() {
                                 }
                                 className="rounded-lg border border-rose-500/30 p-1.5 text-rose-400 hover:bg-rose-500/10 disabled:opacity-40 cursor-pointer"
                               >
-                                <Trash2 className="h-3.5 w-3.5" />
+                                <Trash className="h-3.5 w-3.5" />
                               </button>
                             </div>
                           </td>

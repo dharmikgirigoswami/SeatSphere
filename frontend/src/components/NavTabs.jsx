@@ -1,10 +1,10 @@
-import { Film, Sparkles, Building2 } from 'lucide-react';
+import { Movie, Sparks, Building } from 'iconoir-react';
 import BorderGlow from './BorderGlow';
 
 const TABS = [
-  { id: 'movies', label: 'Movies', icon: Film },
-  { id: 'new-releases', label: 'New releases', icon: Sparkles },
-  { id: 'cinemas', label: 'Cinemas', icon: Building2 },
+  { id: 'movies', label: 'Movies', icon: Movie },
+  { id: 'new-releases', label: 'New releases', icon: Sparks },
+  { id: 'cinemas', label: 'Cinemas', icon: Building },
 ];
 
 export default function NavTabs({ activeTab, onChangeTab }) {

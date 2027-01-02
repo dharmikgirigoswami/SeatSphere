@@ -1,4 +1,4 @@
-import { MapPin, Monitor, Navigation } from 'lucide-react';
+import { MapPin, ModernTv, Navigator } from 'iconoir-react';
 import { useAppData } from '../context/AppDataContext';
 
 export default function CinemasView({ selectedCity }) {
@@ -31,13 +31,13 @@ export default function CinemasView({ selectedCity }) {
                   key={fmt}
                   className="inline-flex items-center gap-1 rounded-full bg-white/[0.06] px-2.5 py-1 text-[11px] font-medium text-zinc-300"
                 >
-                  <Monitor className="h-3 w-3 text-zinc-400" />
+                  <ModernTv className="h-3 w-3 text-zinc-400" />
                   {fmt}
                 </span>
               ))}
             </div>
             <span className="inline-flex items-center gap-1 text-[12px] text-zinc-400">
-              <Navigation className="h-3 w-3" />
+              <Navigator className="h-3 w-3" />
               {cinema.distanceKm} km
             </span>
           </div>

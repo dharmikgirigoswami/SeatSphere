@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Search, X, SlidersHorizontal, ArrowUpDown, Film, AlertCircle, RefreshCw } from 'lucide-react';
+import { Search, Xmark, Filter, Sort, Movie, WarningCircle, Refresh } from 'iconoir-react';
 import MovieCard from '../components/MovieCard';
 import { MovieGridSkeleton } from '../components/MovieSkeleton';
 import { useAppData } from '../context/AppDataContext';
@@ -158,7 +158,7 @@ export default function AllMoviesPage() {
                 onClick={() => setSearch('')}
                 className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded-full p-1 text-zinc-400 hover:text-white cursor-pointer"
               >
-                <X className="h-3.5 w-3.5" />
+                <Xmark className="h-3.5 w-3.5" />
               </button>
             )}
           </div>
@@ -227,7 +227,7 @@ export default function AllMoviesPage() {
 
         <div className="mt-3.5 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.06] pt-3.5 text-xs text-zinc-400">
           <div className="flex items-center gap-2">
-            <SlidersHorizontal className="h-3.5 w-3.5 text-[#ef4444]" />
+            <Filter className="h-3.5 w-3.5 text-[#ef4444]" />
             <span>
               Showing <strong className="text-white">{filteredMovies.length}</strong> movie
               {filteredMovies.length === 1 ? '' : 's'}
@@ -244,7 +244,7 @@ export default function AllMoviesPage() {
           </div>
 
           <div className="flex items-center gap-2">
-            <ArrowUpDown className="h-3.5 w-3.5 text-zinc-400" />
+            <Sort className="h-3.5 w-3.5 text-zinc-400" />
             <span>Sort by:</span>
             <select
               value={sortBy}
@@ -264,7 +264,7 @@ export default function AllMoviesPage() {
           <MovieGridSkeleton count={10} />
         ) : activeError ? (
           <div className="flex flex-col items-center justify-center rounded-3xl border border-rose-500/25 bg-[#141416] py-16 text-center px-4">
-            <AlertCircle className="h-9 w-9 text-[#ef4444]" />
+            <WarningCircle className="h-9 w-9 text-[#ef4444]" />
             <h2 className="mt-3 text-base font-semibold text-white">Unable to fetch movies</h2>
             <p className="mt-1 max-w-md text-sm text-zinc-400">{activeError}</p>
             <button
@@ -272,7 +272,7 @@ export default function AllMoviesPage() {
               onClick={refreshMovies}
               className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#ef4444] px-5 py-2 text-xs font-semibold text-white hover:bg-[#dc2626] cursor-pointer"
             >
-              <RefreshCw className="h-3.5 w-3.5" />
+              <Refresh className="h-3.5 w-3.5" />
               Retry
             </button>
           </div>
@@ -284,7 +284,7 @@ export default function AllMoviesPage() {
           </div>
         ) : (
           <div className="flex flex-col items-center justify-center rounded-3xl border border-white/[0.08] bg-[#141416] py-20 text-center">
-            <Film className="h-10 w-10 text-zinc-600" />
+            <Movie className="h-10 w-10 text-zinc-600" />
             <h2 className="mt-3 text-lg font-semibold text-white">No movies found</h2>
             <p className="mt-1 max-w-md text-sm text-zinc-400">
               None of the movies match your current search or filter criteria.

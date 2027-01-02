@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Search, X, ArrowRight, AlertCircle, RefreshCw } from 'lucide-react';
+import { Search, Xmark, ArrowRight, WarningCircle, Refresh } from 'iconoir-react';
 import NavTabs from '../components/NavTabs';
 import FilterBar from '../components/FilterBar';
 import MovieCard from '../components/MovieCard';
@@ -94,7 +94,7 @@ export default function HomePage() {
                     aria-label="Clear search"
                     className="absolute top-1/2 right-3.5 -translate-y-1/2 rounded-full p-1 text-zinc-400 hover:bg-white/10 hover:text-white cursor-pointer"
                   >
-                    <X className="h-3.5 w-3.5" />
+                    <Xmark className="h-3.5 w-3.5" />
                   </button>
                 )}
               </div>
@@ -152,7 +152,7 @@ export default function HomePage() {
             <MovieGridSkeleton count={10} />
           ) : moviesError ? (
             <div className="flex flex-col items-center justify-center rounded-3xl border border-rose-500/25 bg-[#141416] py-16 text-center px-4">
-              <AlertCircle className="h-9 w-9 text-[#ef4444]" />
+              <WarningCircle className="h-9 w-9 text-[#ef4444]" />
               <p className="mt-3 text-base font-semibold text-white">
                 Could not load live movies
               </p>
@@ -162,7 +162,7 @@ export default function HomePage() {
                 onClick={refreshMovies}
                 className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#ef4444] px-5 py-2 text-xs font-semibold text-white hover:bg-[#dc2626] cursor-pointer"
               >
-                <RefreshCw className="h-3.5 w-3.5" />
+                <Refresh className="h-3.5 w-3.5" />
                 Retry
               </button>
             </div>

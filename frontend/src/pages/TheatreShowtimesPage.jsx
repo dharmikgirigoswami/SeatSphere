@@ -1,17 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
-import {
-  Search,
-  MapPin,
-  Clock,
-  ArrowLeft,
-  Calendar,
-  Star,
-  LayoutGrid,
-  Sparkles,
-  ChevronDown,
-  CheckCircle2,
-} from 'lucide-react';
+import { Search, MapPin, ArrowLeft, Calendar, Star, ViewGrid, Sparks, CheckCircle } from 'iconoir-react';
 import { useAppData } from '../context/AppDataContext';
 import { getUpcomingDates } from '../data/movies';
 
@@ -44,10 +33,6 @@ export default function TheatreShowtimesPage() {
   const [viewMode, setViewMode] = useState('best'); // 'best' | 'all'
   const [timeFilter, setTimeFilter] = useState('All'); // 'All' | 'Starting soon' | 'Morning' | 'Afternoon' | 'Evening' | 'Night'
   const [searchQuery, setSearchQuery] = useState('');
-  const [formatFilter, setFormatFilter] = useState('All');
-  const [facilityFilter, setFacilityFilter] = useState('All');
-  const [reachInTime, setReachInTime] = useState(false);
-  const [sortBy, setSortBy] = useState('best');
 
   const movie = movies.find((m) => m.id === movieId);
 
@@ -100,7 +85,7 @@ export default function TheatreShowtimesPage() {
   }, [movieShowsForDate]);
 
   const theatresWithShows = useMemo(() => {
-    const list = theatres
+    return theatres
       .filter((t) => {
         if (searchQuery.trim()) {
           const q = searchQuery.trim().toLowerCase();
@@ -111,19 +96,12 @@ export default function TheatreShowtimesPage() {
             return false;
           }
         }
-        if (facilityFilter !== 'All' && !t.facilities.includes(facilityFilter)) {
-          return false;
-        }
-        if (reachInTime && t.distanceKm > 5.0) {
-          return false;
-        }
         return true;
       })
       .map((theatre) => {
         const theatreShows = shows.filter((s, idx) => {
           if (s.movieId !== movieId || s.theatreId !== theatre.id) return false;
           if (s.date !== selectedDate) return false;
-          if (formatFilter !== 'All' && s.format !== formatFilter) return false;
           if (timeFilter === 'Starting soon' && idx % 2 !== 0) return false;
           if (
             ['Morning', 'Afternoon', 'Evening', 'Night'].includes(timeFilter) &&
@@ -137,30 +115,7 @@ export default function TheatreShowtimesPage() {
         return { theatre, shows: theatreShows };
       })
       .filter((item) => item.shows.length > 0);
-
-    if (sortBy === 'distance') {
-      list.sort((a, b) => a.theatre.distanceKm - b.theatre.distanceKm);
-    } else if (sortBy === 'price') {
-      list.sort(
-        (a, b) =>
-          Math.min(...a.shows.map((s) => s.basePrice)) -
-          Math.min(...b.shows.map((s) => s.basePrice))
-      );
-    }
-    return list;
-  }, [
-    theatres,
-    shows,
-    movieId,
-    selectedDate,
-    searchQuery,
-    formatFilter,
-    facilityFilter,
-    reachInTime,
-    timeFilter,
-    viewMode,
-    sortBy,
-  ]);
+  }, [theatres, shows, movieId, selectedDate, searchQuery, timeFilter, viewMode]);
 
   if (!movie) {
     return (
@@ -344,7 +299,7 @@ export default function TheatreShowtimesPage() {
                   : 'text-zinc-400 hover:text-zinc-200'
               }`}
             >
-              <Sparkles className="h-3.5 w-3.5" />
+              <Sparks className="h-3.5 w-3.5" />
               Best seats
             </button>
             <button
@@ -356,7 +311,7 @@ export default function TheatreShowtimesPage() {
                   : 'text-zinc-400 hover:text-zinc-200'
               }`}
             >
-              <LayoutGrid className="h-3.5 w-3.5" />
+              <ViewGrid className="h-3.5 w-3.5" />
               All shows
             </button>
           </div>
@@ -404,70 +359,13 @@ export default function TheatreShowtimesPage() {
           })}
         </section>
 
-        {/* Secondary Filter & Search Cinemas Row */}
-        <section className="mt-4 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setReachInTime((prev) => !prev)}
-              className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-medium transition-colors cursor-pointer ${
-                reachInTime
-                  ? 'border-white bg-white text-black'
-                  : 'border-white/10 bg-[#141416] text-zinc-300 hover:border-white/25'
-              }`}
-            >
-              <Clock className="h-3.5 w-3.5" />
-              <span>Reach in time</span>
-            </button>
+        {/* Cinema Search & Data Transparency Row */}
+        <section className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-xs text-zinc-400">
+            TMDB movie metadata · Theatre showtimes from configured SeatSphere directory
+          </p>
 
-            <div className="relative">
-              <select
-                value={formatFilter}
-                onChange={(e) => setFormatFilter(e.target.value)}
-                aria-label="Special formats"
-                className="appearance-none rounded-full border border-white/10 bg-[#141416] py-2 pr-8 pl-4 text-xs font-medium text-zinc-200 focus:outline-none cursor-pointer hover:border-white/25"
-              >
-                <option value="All">Special formats</option>
-                <option value="2D">2D</option>
-                <option value="3D">3D</option>
-                <option value="IMAX">IMAX</option>
-                <option value="4DX">4DX</option>
-              </select>
-              <ChevronDown className="pointer-events-none absolute top-1/2 right-3 h-3.5 w-3.5 -translate-y-1/2 text-zinc-400" />
-            </div>
-
-            <div className="relative">
-              <select
-                value={facilityFilter}
-                onChange={(e) => setFacilityFilter(e.target.value)}
-                aria-label="Other filters"
-                className="appearance-none rounded-full border border-white/10 bg-[#141416] py-2 pr-8 pl-4 text-xs font-medium text-zinc-200 focus:outline-none cursor-pointer hover:border-white/25"
-              >
-                <option value="All">Other filters</option>
-                <option value="Dolby Atmos">Dolby Atmos</option>
-                <option value="Recliner">Recliner</option>
-                <option value="Parking">Parking</option>
-                <option value="Food Court">Food Court</option>
-              </select>
-              <ChevronDown className="pointer-events-none absolute top-1/2 right-3 h-3.5 w-3.5 -translate-y-1/2 text-zinc-400" />
-            </div>
-
-            <div className="relative">
-              <select
-                value={sortBy}
-                onChange={(e) => setSortBy(e.target.value)}
-                aria-label="Sort by"
-                className="appearance-none rounded-full border border-white/10 bg-[#141416] py-2 pr-8 pl-4 text-xs font-medium text-zinc-200 focus:outline-none cursor-pointer hover:border-white/25"
-              >
-                <option value="best">Sort by</option>
-                <option value="distance">Nearest first</option>
-                <option value="price">Lowest price</option>
-              </select>
-              <ChevronDown className="pointer-events-none absolute top-1/2 right-3 h-3.5 w-3.5 -translate-y-1/2 text-zinc-400" />
-            </div>
-          </div>
-
-          <div className="relative w-full lg:w-[280px]">
+          <div className="relative w-full sm:w-[280px]">
             <Search className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-zinc-400" />
             <input
               type="text"
@@ -502,7 +400,7 @@ export default function TheatreShowtimesPage() {
                         key={fac}
                         className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 text-[11px] text-zinc-300"
                       >
-                        <CheckCircle2 className="h-3 w-3 text-emerald-400" />
+                        <CheckCircle className="h-3 w-3 text-emerald-400" />
                         {fac}
                       </span>
                     ))}
